@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+         http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- ============================================
+         WHO AM I? (Project Identity)
+         ============================================ -->
+    <groupId>com.ecommerce</groupId>
+    <artifactId>ecommerce-parent</artifactId>
+    <version>1.0.0-SNAPSHOT</version>
+    <packaging>pom</packaging>
+
+    <!-- ============================================
+         MY CHILDREN (All Services)
+         ============================================
+         Right now: Only commons
+         Later: We'll add auth-service, catalog-service, etc.
+    -->
+    <modules>
+        <module>commons</module>
+        <!-- Phase 2: <module>auth-service</module> -->
+        <!-- Phase 3: <module>catalog-service</module> -->
+    </modules>
+
+    <!-- ============================================
+         SETTINGS (Version Numbers)
+         ============================================ -->
+    <properties>
+        <!-- Java Version: We use Java 17 -->
+        <java.version>17</java.version>
+        <maven.compiler.source>17</maven.compiler.source>
+        <maven.compiler.target>17</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+
+        <!-- Spring Boot Version -->
+        <spring-boot.version>3.0.12</spring-boot.version>
+
+        <!-- Database -->
+        <postgresql.version>42.6.0</postgresql.version>
+
+        <!-- Kafka -->
+        <spring-kafka.version>3.0.12</spring-kafka.version>
+
+        <!-- Utilities -->
+        <lombok.version>1.18.30</lombok.version>
+
+        <!-- Testing -->
+        <junit-jupiter.version>5.9.2</junit-jupiter.version>
+    </properties>
+
+    <!-- ============================================
+         LIBRARY MENU (Available Dependencies)
+         ============================================
+         Like a restaurant menu - services can pick what they need!
+    -->
+    <dependencyManagement>
+        <dependencies>
+            <!-- Spring Boot: The foundation -->
+            <dependency>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-dependencies</artifactId>
+                <version>${spring-boot.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+
+            <!-- PostgreSQL: Database driver -->
+            <dependency>
+                <groupId>org.postgresql</groupId>
+                <artifactId>postgresql</artifactId>
+                <version>${postgresql.version}</version>
+            </dependency>
+
+            <!-- Kafka: Message board -->
+            <dependency>
+                <groupId>org.springframework.kafka</groupId>
+                <artifactId>spring-kafka</artifactId>
+                <version>${spring-kafka.version}</version>
+            </dependency>
+
+            <!-- Lombok: Less code to write -->
+            <dependency>
+                <groupId>org.projectlombok</groupId>
+                <artifactId>lombok</artifactId>
+                <version>${lombok.version}</version>
+            </dependency>
+
+            <!-- Our Commons Library -->
+            <dependency>
+                <groupId>com.ecommerce</groupId>
+                <artifactId>commons</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <!-- ============================================
+         BUILD TOOLS
+         ============================================ -->
+    <build>
+        <pluginManagement>
+            <plugins>
+                <!-- Spring Boot Plugin: Packages our services -->
+                <plugin>
+                    <groupId>org.springframework.boot</groupId>
+                    <artifactId>spring-boot-maven-plugin</artifactId>
+                    <version>${spring-boot.version}</version>
+                </plugin>
+
+                <!-- Compiler Plugin: Compiles Java code -->
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-compiler-plugin</artifactId>
+                    <version>3.11.0</version>
+                    <configuration>
+                        <source>${java.version}</source>
+                        <target>${java.version}</target>
+                        <annotationProcessorPaths>
+                            <path>
+                                <groupId>org.projectlombok</groupId>
+                                <artifactId>lombok</artifactId>
+                                <version>${lombok.version}</version>
+                            </path>
+                        </annotationProcessorPaths>
+                    </configuration>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+    </build>
+</project>
